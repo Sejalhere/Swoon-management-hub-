@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWO:ON — Growth Hub</title>
+<style>
+:root{
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --ink:#12243a;
+  --muted:#64748b;
+  --line:#dce6f1;
+  --accent:#2f6fae;
+  --accent2:#4f8fc9;
+  --soft:#eaf3fb;
+  --good:#2f7d63;
+  --bad:#b45353;
+  --shadow:0 10px 30px rgba(24,60,95,.08);
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit} button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#211e1b;color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}
+.brand{font-size:24px;font-weight:800;letter-spacing:.04em;margin:4px 10px 4px}.tag{color:#cfc6bc;font-size:12px;margin:0 10px 26px}
+.nav button{width:100%;border:0;background:transparent;color:#d9d2cb;text-align:left;padding:12px 13px;border-radius:12px;margin:3px 0}
+.nav button.active,.nav button:hover{background:#39332e;color:#fff}.nav small{display:block;color:#958d85;margin:18px 10px 6px;font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.sidebar-bottom{position:absolute;bottom:18px;left:16px;right:16px}.role{font-size:12px;color:#c9c0b7}.switch{margin-top:8px;width:100%;border:1px solid #4b443e;background:#2c2824;color:#fff;padding:9px;border-radius:10px}
+.main{flex:1;min-width:0}.topbar{height:74px;border-bottom:1px solid var(--line);background:rgba(255,253,249,.9);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
+.topbar h1{font-size:18px;margin:0}.date{color:var(--muted);font-size:13px}.content{padding:28px;max-width:1400px;margin:auto}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h3{margin:0 0 12px;font-size:15px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:30px;font-weight:800}.metric{display:flex;align-items:end;justify-content:space-between}.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#eee8df;font-size:11px}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.section{margin:26px 0 12px}.section h2{font-size:17px;margin:0}.section p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.progress{height:8px;background:#eee8df;border-radius:99px;overflow:hidden;margin-top:9px}.progress>span{display:block;height:100%;background:var(--accent);border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.form{display:grid;gap:14px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;outline:none}.field textarea{min-height:80px;resize:vertical}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;display:flex;gap:8px;align-items:center;font-size:13px}
+.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--ink);color:#fff;font-weight:700}.btn.secondary{background:#eee8df;color:var(--ink)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#a24a4a}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.stars button{border:0;background:transparent;font-size:24px;padding:1px;color:#c9c0b7}.stars button.on{color:#8c6b52}
+.member-card{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.avatar{width:42px;height:42px;border-radius:14px;background:#e9ded2;display:grid;place-items:center;font-weight:800;color:#5e4938}.member-left{display:flex;gap:12px}.member-card h3{margin:0 0 4px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag2{font-size:10px;padding:4px 7px;background:#f0ebe4;border-radius:999px}
+.notice{padding:13px 15px;border-radius:13px;background:#f1ebe3;border:1px solid #e2d6c8;font-size:13px}.empty{text-align:center;padding:36px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(20,17,14,.48);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}.modal.show{display:flex}.modal-box{background:var(--card);max-width:560px;width:100%;border-radius:20px;padding:22px;max-height:90vh;overflow:auto}
+.toast{position:fixed;right:20px;bottom:20px;background:#24201d;color:#fff;padding:11px 15px;border-radius:11px;display:none;z-index:50}.toast.show{display:block}
+.mobile-nav{display:none}
+@media(max-width:950px){.sidebar{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#211e1b;padding:7px;z-index:10;gap:5px}.mobile-nav button{flex:1;background:transparent;color:#ddd;border:0;padding:9px 4px;font-size:10px}.content{padding:20px 16px 80px}.topbar{padding:0 16px}.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g4,.g3,.g2,.row,.checks{grid-template-columns:1fr}.card{padding:16px}.big{font-size:25px}.topbar h1{font-size:16px}}
+
+.topbar{height:auto;min-height:108px;padding:14px 28px 0;display:block}
+.top-main{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand-inline{font-size:22px;font-weight:850;letter-spacing:.06em}
+.header-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.profile-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}
+.top-nav{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:4px;padding:8px 0 9px;overflow-x:auto}
+.top-nav button{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:10px;white-space:nowrap;font-size:12px;font-weight:650}
+.top-nav button.active,.top-nav button:hover{background:#eee8df;color:var(--ink)}
+@media(max-width:620px){
+  .topbar{padding:12px 15px 0;min-height:112px}
+  .top-main{align-items:flex-start}
+  .brand-inline{font-size:20px}
+  .header-sub{font-size:12px}
+  .date{display:none}
+  .profile-btn{padding:8px 10px;font-size:11px}
+  .top-nav{gap:2px;margin-top:2px}
+  .top-nav button{padding:8px 9px;font-size:11px}
+}
+
+.login-screen{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:min(430px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.login-brand{font-size:30px;font-weight:900;letter-spacing:.06em}.login-sub{color:var(--muted);font-size:13px;margin:4px 0 22px}
+.auth-msg{margin-top:12px;font-size:12px;line-height:1.5}.auth-msg.error{color:var(--bad)}
+.logout-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-size:11px;font-weight:700}
+""
+/* SWO:ON V4 — elegant blue artist-studio theme */
+body{background:linear-gradient(180deg,#f7faff 0%,#f5f8fc 55%,#f8fafc 100%)}
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand-inline{color:var(--ink);letter-spacing:.1em}
+.brand-inline:after{content:"  /  ARTIST DEVELOPMENT";font-size:8px;letter-spacing:.12em;color:var(--accent2);vertical-align:middle;margin-left:7px}
+.top-nav button.active{background:var(--soft);color:#1f5f95;box-shadow:inset 0 -2px 0 var(--accent2)}
+.top-nav button:hover{background:#f0f6fb;color:#1f5f95}
+.card{border-color:var(--line);box-shadow:var(--shadow)}
+.card h3{color:var(--ink)}
+.btn{background:var(--accent);box-shadow:0 5px 14px rgba(47,111,174,.18)}
+.btn:hover{background:#255f96}
+.stat .num{color:#1f5f95}
+.pill{background:var(--soft);color:#245e91;border-color:#d7e8f6}
+.progress{background:#e5edf5}
+.progress>i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.member-card{border-top:3px solid var(--accent2)}
+.member-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(31,95,149,.11)}
+.field input,.field textarea,.field select{border-color:#d7e3ee;background:#fbfdff}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #c8e0f3;border-color:var(--accent2)}
+.notice{background:linear-gradient(135deg,#edf6fd,#f8fbff);border-color:#cfe3f2}
+.login-card{border-top:4px solid var(--accent2);box-shadow:0 18px 50px rgba(29,75,116,.12)}
+.login-brand{color:#173c61}
+.login-brand:after{content:"  /  SWO:ON";color:var(--accent2);font-size:10px;letter-spacing:.12em}
+.profile-btn{background:#f5f9fd;border-color:#d7e4ef;color:#245e91}
+.logout-btn:hover{background:var(--soft);color:#245e91}
+.kpi{background:linear-gradient(145deg,#fff,#f7fbff)}
+.small.muted{color:#718096}
+@media(max-width:620px){
+  .brand-inline:after{display:none}
+  .top-nav{scrollbar-width:none}
+  .top-nav::-webkit-scrollbar{display:none}
+}
+
+/* SWO:ON V6 — clean manager dashboard + artist development */
+.member-card{border-top:0!important}
+.member-card:hover{transform:none}
+.member-skill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.member-skill{background:var(--soft);border:1px solid #d7e8f6;color:#245e91;border-radius:999px;padding:6px 8px;font-size:10px;font-weight:800}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.skill-box{border:1px solid var(--line);border-radius:14px;padding:11px;background:#fbfdff}
+.skill-box label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:7px}
+.skill-box input[type=range]{width:100%;accent-color:var(--accent)}
+.skill-value{font-size:12px;color:var(--accent);font-weight:800}
+@media(max-width:620px){.skill-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">SWO:ON</div>
+    <div class="login-sub">Growth & Management Hub</div>
+    <form class="form" onsubmit="signIn(event)">
+      <div class="field"><label>Email</label><input id="loginEmail" type="email" required autocomplete="email"></div>
+      <div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+      <button class="btn" type="submit">Sign in</button>
+      <div id="authMsg" class="auth-msg"></div>
+    </form>
+    <div class="small muted" style="margin-top:18px">SWO:ON accounts are created by the manager.</div>
+  </div>
+</div>
+<div class="app">
+  
+  <main class="main">
+    <header class="topbar">
+      <div class="top-main">
+        <div>
+          <div class="brand-inline">SWO:ON</div>
+          <div class="header-sub" id="pageTitle">Manager Dashboard</div>
+        </div>
+        <div class="top-actions">
+          <div class="date" id="today"></div>
+          <button class="profile-btn" onclick="openRoleModal()" id="roleLabel">Manager · Switch</button><button class="logout-btn" onclick="signOut()">Log out</button>
+        </div>
+      </div>
+      <nav class="top-nav" id="nav"></nav>
+    </header>
+    <section class="content" id="appContent"></section>
+  </main>
+</div>
+
+<div class="modal" id="roleModal">
+  <div class="modal-box">
+    <h2 style="margin-top:0">Open SWO:ON as…</h2>
+    <p class="muted small">This prototype stores data in this browser. Shared database connection can be added later.</p>
+    <div id="roleChoices" class="grid" style="margin-top:15px"></div>
+    <div class="actions" style="margin-top:18px"><button class="btn secondary" onclick="closeRoleModal()">Cancel</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://hmwmxreacotyrxjwdxmq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_7c1a4yJlJraeeH9w8fSoDw_miTL3Dvk";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let authUser=null;
+const KEY='swoonHubV3';
+const defaultState={members:[],logs:[],content:[],reviews:[],skills:{},currentUser:'manager'};
+let state=structuredClone(defaultState);
+
+async function loadCloudData(){
+  const results=await Promise.all([
+    sb.from('members').select('*').order('name'),
+    sb.from('daily_logs').select('*').order('log_date',{ascending:false}),
+    sb.from('content').select('*').order('created_at',{ascending:false}),
+    sb.from('weekly_reviews').select('*').order('week_start',{ascending:false}),
+    sb.from('member_skills').select('*')
+  ]);
+  const bad=results.find(r=>r.error); if(bad) throw bad.error;
+  const [m,l,c,r,s]=results;
+  state.members=(m.data||[]).map(x=>({id:x.id,name:x.name,role:x.role||'Member',strengths:x.strengths||[],learning:x.learning||[],improve:x.improve||[],goal:x.goal||''}));
+  state.logs=(l.data||[]).map(x=>({id:x.id,memberId:x.member_id,date:x.log_date,vocal:x.vocal_minutes||0,dance:x.dance_minutes||0,expression:x.expression_minutes||0,practiceTotal:(x.vocal_minutes||0)+(x.dance_minutes||0)+(x.expression_minutes||0),contentCompleted:!!x.content_completed,contentPosted:!!x.content_posted,groupTask:!!x.group_task,taskCompleted:!!x.task_completed,overall:x.overall_rating||3,win:x.biggest_win||'',improve:x.improvement||'',notes:x.notes||''}));
+  state.content=(c.data||[]).map(x=>({id:x.id,idea:x.idea,memberId:x.member_id||'group',type:x.content_type||'Other',status:x.status||'Idea',deadline:x.deadline||'',views:x.views||0,likes:x.likes||0,comments:x.comments||0,shares:x.shares||0,saves:x.saves||0}));
+  state.reviews=(r.data||[]).map(x=>({memberId:x.member_id,week:x.week_start,improved:x.improved||'',attention:x.attention||'',focus:x.focus||'',rating:x.manager_rating||0}));
+  state.skills={}; (s.data||[]).forEach(x=>state.skills[x.member_id]={vocals:+x.vocals||3,dance:+x.dance||3,expressions:+x.expressions||3,camera:+x.camera||3,stage:+x.stage||3});
+}
+
+async function getCurrentRole(){
+  const {data,error}=await sb.from('user_roles').select('role,member_id').eq('user_id',authUser.id).maybeSingle();
+  if(error) throw error;
+  if(!data) throw new Error('This account is not assigned to SWO:ON yet.');
+  state.currentUser=data.role==='manager'?'manager':data.member_id;
+}
+function showLogin(message=''){document.getElementById('loginScreen').style.display='flex';const m=document.getElementById('authMsg');m.textContent=message;m.className=message?'auth-msg error':'auth-msg';}
+function hideLogin(){document.getElementById('loginScreen').style.display='none';}
+async function signIn(e){
+  e.preventDefault();const m=document.getElementById('authMsg');m.textContent='Signing in…';m.className='auth-msg';
+  const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});
+  if(error){m.textContent=error.message;m.className='auth-msg error';return;}
+  authUser=data.user;
+  try{await getCurrentRole();await loadCloudData();hideLogin();render();}
+  catch(err){await sb.auth.signOut();m.textContent=err.message;m.className='auth-msg error';}
+}
+async function signOut(){await sb.auth.signOut();authUser=null;showLogin('Signed out.');}
+async function bootstrap(){
+  const {data}=await sb.auth.getSession();
+  if(!data.session){showLogin();return;}
+  authUser=data.session.user;
+  try{await getCurrentRole();await loadCloudData();hideLogin();render();}
+  catch(err){showLogin(err.message);}
+}
+
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const member=()=>state.members.find(m=>m.id===state.currentUser);
+const pct=(n,d)=>d?Math.round(n/d*100):0;
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:0;
+const weekStart=()=>{let d=new Date(); let day=(d.getDay()+6)%7; d.setDate(d.getDate()-day); return d.toISOString().slice(0,10)};
+const weekLabel=()=>`Week of ${new Date(weekStart()).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}`;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function initials(n){return n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}
+function setUser(id){state.currentUser=id;save();render();closeRoleModal()}
+function openRoleModal(){document.getElementById('roleChoices').innerHTML=
+  `<button class="btn" onclick="setUser('manager')">Manager / Admin</button>`+
+  state.members.map(m=>`<button class="btn secondary" onclick="setUser('${m.id}')">${esc(m.name)} — ${esc(m.role)}</button>`).join('');
+  document.getElementById('roleModal').classList.add('show')}
+function closeRoleModal(){document.getElementById('roleModal').classList.remove('show')}
+function navItems(){
+  return state.currentUser==='manager'
+  ? [['dashboard','Dashboard'],['members','Members'],['content','Content'],['weekly','Weekly Review']]
+  : [['dashboard','My Dashboard'],['checkin','Daily Check-in'],['progress','My Progress'],['content','Content']];
+}
+let currentPage='dashboard';
+function renderNav(){
+  const items=navItems(); const html=items.map(([id,label])=>`<button class="${currentPage===id?'active':''}" onclick="go('${id}')">${label}</button>`).join('');
+  document.getElementById('nav').innerHTML=html;
+}
+function go(page){currentPage=page;render()}
+function render(){
+  document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('roleLabel').textContent=state.currentUser==='manager'?'Manager · Switch':`${member()?.name||'Member'} · Switch`;
+  renderNav();
+  const titleMap={dashboard:state.currentUser==='manager'?'Manager Dashboard':'My Dashboard',members:'Members',content:'Content Tracker',weekly:'Weekly Review',checkin:"Today's Check-in",progress:'My Progress'};
+  document.getElementById('pageTitle').textContent=titleMap[currentPage]||'SWO:ON';
+  const el=document.getElementById('appContent');
+  if(currentPage==='dashboard') el.innerHTML=state.currentUser==='manager'?managerDashboard():memberDashboard();
+  if(currentPage==='members') el.innerHTML=membersPage();
+  if(currentPage==='content') el.innerHTML=contentPage();
+  if(currentPage==='weekly') el.innerHTML=weeklyPage();
+  if(currentPage==='checkin') el.innerHTML=checkinPage();
+  if(currentPage==='progress') el.innerHTML=progressPage();
+}
+function managerStats(){
+  const start=weekStart(), logs=state.logs.filter(x=>x.date>=start);
+  const assigned=logs.length, completed=logs.filter(x=>x.taskCompleted).length;
+  const posted=logs.filter(x=>x.contentPosted).length;
+  const practices=logs.filter(x=>x.practiceTotal>0).length;
+  return {cons:pct(completed,assigned),post:pct(posted,assigned),practice:pct(practices,assigned),logs};
+}
+function managerDashboard(){
+ const s=managerStats();
+ return `<div class="section"><h2>SWO:ON at a glance</h2><p>${weekLabel()} · one source of truth for development, content and execution.</p></div>
+ <div class="grid g4">
+  ${metric('Weekly consistency',s.cons+'%','tasks completed')}
+  ${metric('Content posting',s.post+'%','daily logs with a post')}
+  ${metric('Practice activity',s.practice+'%','logs with practice')}
+  ${metric('Check-ins',s.logs.length,'this week')}
+ </div>
+ <div class="section"><h2>Member pulse</h2><p>Current consistency, self-rating and artist development snapshot.</p></div>
+ <div class="grid g2">${state.members.map(memberCard).join('')}</div>
+ <div class="section"><h2>Manager notes</h2><div class="notice">Start with consistency and evidence. The app should help SWO:ON spot patterns, not police people.</div></div>`;
+}
+function metric(label,value,sub){return `<div class="card"><div class="muted small">${label}</div><div class="metric"><div class="big">${value}</div><span class="pill">${sub}</span></div></div>`}
+function memberCard(m){
+ const logs=state.logs.filter(x=>x.memberId===m.id && x.date>=weekStart());
+ const c=pct(logs.filter(x=>x.taskCompleted).length,Math.max(logs.length,1));
+ const pr=avg(logs.map(x=>x.overall).filter(Boolean));
+ const skills=state.skills[m.id]||{vocals:3,dance:3,expressions:3,camera:3,stage:3};
+ return `<div class="card">
+  <div class="member-card">
+   <div class="member-left"><div class="avatar">${initials(m.name)}</div><div><h3>${esc(m.name)}</h3><div class="muted small">${esc(m.role)}</div></div></div>
+   <span class="pill">${c}% consistency</span>
+  </div>
+  <div style="margin-top:15px">
+   <div class="small muted">Self-rating this week · ${pr||'—'}/5</div>
+   <div class="progress"><span style="width:${Math.min((pr||0)*20,100)}%"></span></div>
+  </div>
+  <div class="member-skill-row">
+   <span class="member-skill">🎤 ${skills.vocals}/5</span>
+   <span class="member-skill">💃 ${skills.dance}/5</span>
+   <span class="member-skill">🎭 ${skills.expressions}/5</span>
+   <span class="member-skill">📸 ${skills.camera}/5</span>
+   <span class="member-skill">✨ ${skills.stage}/5</span>
+  </div>
+  <div class="tags" style="margin-top:12px">${m.strengths.map(x=>`<span class="tag2">Strong: ${esc(x)}</span>`).join('')}${m.learning.map(x=>`<span class="tag2">Learning: ${esc(x)}</span>`).join('')}</div>
+  <div class="small muted" style="margin-top:12px">Goal: ${esc(m.goal||'Not set yet')}</div>
+ </div>`;
+}
+function memberDashboard(){
+ const m=member(); const logs=state.logs.filter(x=>x.memberId===m.id); const week=logs.filter(x=>x.date>=weekStart());
+ const done=week.filter(x=>x.taskCompleted).length; const practice=week.filter(x=>x.practiceTotal>0).length;
+ const c=week.filter(x=>x.contentPosted).length;
+ return `<div class="section"><h2>Welcome back, ${esc(m.name)} 🤍</h2><p>Small actions, repeated. That's how the group gets better.</p></div>
+ <div class="grid g4">${metric('Consistency',pct(done,week.length)+'%','this week')}${metric('Practice days',practice,'this week')}${metric('Posts',c,'this week')}${metric('Check-ins',week.length,'this week')}</div>
+ <div class="section"><h2>Today</h2><p>Keep the check-in under 3 minutes.</p></div>
+ <div class="card">${state.logs.some(x=>x.memberId===m.id&&x.date===todayISO())?`<div class="notice">Today's check-in is already submitted. Nice. Don't fake productivity for the spreadsheet. 😭</div>`:`<div class="actions"><button class="btn" onclick="go('checkin')">Complete today's check-in</button></div>`}</div>
+ <div class="section"><h2>Your focus</h2></div><div class="grid g3">
+ <div class="card"><h3>Strongest</h3><div class="tags">${m.strengths.map(x=>`<span class="tag2">${esc(x)}</span>`).join('')}</div></div>
+ <div class="card"><h3>Currently learning</h3><div class="tags">${m.learning.map(x=>`<span class="tag2">${esc(x)}</span>`).join('')}</div></div>
+ <div class="card"><h3>Next goal</h3><div>${esc(m.goal)}</div></div></div>`;
+}
+function checkinPage(){
+ const m=member(); const existing=state.logs.find(x=>x.memberId===m.id&&x.date===todayISO());
+ const x=existing||{practiceTotal:0,vocal:0,dance:0,expression:0,contentCompleted:false,contentPosted:false,groupTask:false,taskCompleted:false,overall:3,notes:'',win:'',improve:''};
+ return `<div class="section"><h2>Daily Check-in</h2><p>${todayISO()} · ${esc(m.name)} · aim for 2–3 minutes.</p></div>
+ <div class="card"><form class="form" onsubmit="saveCheckin(event)">
+ <div class="row">
+  <div class="field"><label>Vocal practice (minutes)</label><input type="number" min="0" max="240" name="vocal" value="${x.vocal||0}"></div>
+  <div class="field"><label>Dance practice (minutes)</label><input type="number" min="0" max="240" name="dance" value="${x.dance||0}"></div>
+ </div>
+ <div class="row">
+  <div class="field"><label>Expression / camera practice (minutes)</label><input type="number" min="0" max="120" name="expression" value="${x.expression||0}"></div>
+  <div class="field"><label>Overall self-rating (1–5)</label><select name="overall">${[1,2,3,4,5].map(n=>`<option ${x.overall==n?'selected':''}>${n}</option>`).join('')}</select></div>
+ </div>
+ <div class="checks">
+  ${check('contentCompleted','Assigned content completed',x.contentCompleted)}
+  ${check('contentPosted','Posted content today',x.contentPosted)}
+  ${check('groupTask','Group task worked on',x.groupTask)}
+  ${check('taskCompleted',"Today's main task completed",x.taskCompleted)}
+ </div>
+ <div class="field"><label>Biggest win today</label><input name="win" value="${esc(x.win||'')}" placeholder="One thing you're proud of"></div>
+ <div class="field"><label>What needs improvement?</label><input name="improve" value="${esc(x.improve||'')}" placeholder="One honest sentence"></div>
+ <div class="field"><label>Notes</label><textarea name="notes" placeholder="Optional">${esc(x.notes||'')}</textarea></div>
+ <div class="actions"><button class="btn" type="submit">${existing?'Update check-in':'Submit check-in'}</button></div>
+ </form></div>`;
+}
+function check(name,label,val){return `<label class="check"><input type="checkbox" name="${name}" ${val?'checked':''}> ${label}</label>`}
+async function saveCheckin(e){
+ e.preventDefault();const f=new FormData(e.target);
+ const row={member_id:member().id,log_date:todayISO(),vocal_minutes:+f.get('vocal')||0,dance_minutes:+f.get('dance')||0,expression_minutes:+f.get('expression')||0,content_completed:f.get('contentCompleted')==='on',content_posted:f.get('contentPosted')==='on',group_task:f.get('groupTask')==='on',task_completed:f.get('taskCompleted')==='on',overall_rating:+f.get('overall'),biggest_win:f.get('win')||'',improvement:f.get('improve')||'',notes:f.get('notes')||''};
+ const {error}=await sb.from('daily_logs').upsert(row,{onConflict:'member_id,log_date'});
+ if(error){toast(error.message);return;} await loadCloudData();toast('Check-in saved 🤍');render();
+}
+
+function progressPage(){
+ const m=member(), logs=state.logs.filter(x=>x.memberId===m.id).sort((a,b)=>b.date.localeCompare(a.date));
+ const skills=state.skills[m.id]||{vocals:3,dance:3,expressions:3,camera:3};
+ return `<div class="section"><h2>My Progress</h2><p>Self-tracking over time. Manager evaluations live separately.</p></div>
+ <div class="grid g4">${skillMetric('Vocals',skills.vocals)}${skillMetric('Dance',skills.dance)}${skillMetric('Expressions',skills.expressions)}${skillMetric('Camera',skills.camera)}</div>
+ <div class="section"><h2>Recent check-ins</h2></div>
+ <div class="card">${logs.length?`<table><thead><tr><th>Date</th><th>Practice</th><th>Content</th><th>Task</th><th>Rating</th></tr></thead><tbody>${logs.slice(0,14).map(x=>`<tr><td>${x.date}</td><td>${x.practiceTotal} min</td><td>${x.contentPosted?'Posted':'—'}</td><td>${x.taskCompleted?'Done':'—'}</td><td>${x.overall}/5</td></tr>`).join('')}</tbody></table>`:`<div class="empty">No check-ins yet.</div>`}</div>`;
+}
+function skillMetric(name,v){return `<div class="card"><div class="muted small">${name}</div><div class="big">${v}/5</div><div class="progress"><span style="width:${v*20}%"></span></div></div>`}
+function membersPage(){
+ return `<div class="section"><h2>Members</h2><p>Edit strengths, learning areas and goals. These are the foundation of the development plan.</p></div>
+ <div class="grid g2">${state.members.map(m=>`<div class="card"><div class="member-card"><div class="member-left"><div class="avatar">${initials(m.name)}</div><div><h3>${esc(m.name)}</h3><div class="muted small">${esc(m.role)}</div></div></div><button class="btn secondary" onclick="editMember('${m.id}')">Edit</button></div>
+ <div style="margin-top:15px"><div class="small muted">Strengths</div><div class="tags">${m.strengths.map(x=>`<span class="tag2">${esc(x)}</span>`).join('')}</div><div class="small muted" style="margin-top:10px">Learning</div><div class="tags">${m.learning.map(x=>`<span class="tag2">${esc(x)}</span>`).join('')}</div><div class="small muted" style="margin-top:10px">Improvement</div><div>${esc(m.improve.join(', '))}</div></div></div>`).join('')}</div>`;
+}
+function editMember(id){
+ const m=state.members.find(x=>x.id===id);
+ const s=state.skills[id]||{vocals:3,dance:3,expressions:3,camera:3,stage:3};
+ document.getElementById('roleModal').classList.add('show');
+ document.getElementById('roleChoices').innerHTML=`<h3 style="margin:0">Edit ${esc(m.name)}</h3>
+ <form class="form" onsubmit="saveMember(event,'${id}')">
+ <div class="field"><label>Name</label><input name="name" value="${esc(m.name)}"></div>
+ <div class="field"><label>Role</label><input name="role" value="${esc(m.role)}"></div>
+ <div class="field"><label>Strengths (comma separated)</label><input name="strengths" value="${esc(m.strengths.join(', '))}"></div>
+ <div class="field"><label>Currently learning</label><input name="learning" value="${esc(m.learning.join(', '))}"></div>
+ <div class="field"><label>Needs improvement</label><input name="improve" value="${esc(m.improve.join(', '))}"></div>
+ <div class="field"><label>Goal</label><textarea name="goal">${esc(m.goal)}</textarea></div>
+ <div class="field"><label>Artist skill assessment <span class="small muted">Manager rating · 1–5</span></label>
+  <div class="skill-grid">
+   ${skillSlider('vocals','🎤 Vocals',s.vocals)}
+   ${skillSlider('dance','💃 Dance',s.dance)}
+   ${skillSlider('expressions','🎭 Expression',s.expressions)}
+   ${skillSlider('camera','📸 Camera Presence',s.camera)}
+   ${skillSlider('stage','✨ Stage Presence',s.stage)}
+  </div>
+ </div>
+ <div class="actions"><button class="btn" type="submit">Save member</button><button class="btn secondary" type="button" onclick="closeRoleModal()">Cancel</button></div>
+ </form>`;
+}
+function skillSlider(key,label,value){
+ const v=Math.max(1,Math.min(5,+value||3));
+ return `<div class="skill-box"><label>${label} <span class="skill-value" id="sv_${key}">${v}/5</span></label><input type="range" name="${key}" min="1" max="5" step="1" value="${v}" oninput="document.getElementById('sv_${key}').textContent=this.value+'/5'"></div>`;
+}
+
+async function saveMember(e,id){
+ e.preventDefault();const f=new FormData(e.target);
+ const payload={name:f.get('name'),role:f.get('role'),strengths:f.get('strengths').split(',').map(x=>x.trim()).filter(Boolean),learning:f.get('learning').split(',').map(x=>x.trim()).filter(Boolean),improve:f.get('improve').split(',').map(x=>x.trim()).filter(Boolean),goal:f.get('goal')};
+ const skills={member_id:id,vocals:+f.get('vocals')||3,dance:+f.get('dance')||3,expressions:+f.get('expressions')||3,camera:+f.get('camera')||3,stage:+f.get('stage')||3,updated_at:new Date().toISOString()};
+ const {error:e1}=await sb.from('members').update(payload).eq('id',id);
+ if(e1){toast(e1.message);return;}
+ const {error:e2}=await sb.from('member_skills').upsert(skills,{onConflict:'member_id'});
+ if(e2){toast(e2.message);return;}
+ await loadCloudData();closeRoleModal();toast('Artist profile updated');render();
+}
+
+function contentPage(){
+ if(state.currentUser!=='manager') return memberContent();
+ return `<div class="section"><h2>Content Tracker</h2><p>Move content through the pipeline instead of letting ideas die in the group chat.</p></div>
+ <div class="actions" style="margin-bottom:15px"><button class="btn" onclick="addContent()">+ Add content</button></div>
+ <div class="card"><table><thead><tr><th>Idea</th><th>Member</th><th>Type</th><th>Status</th><th>Deadline</th><th>Performance</th></tr></thead><tbody>${state.content.length?state.content.map(c=>`<tr><td>${esc(c.idea)}</td><td>${esc(state.members.find(m=>m.id===c.memberId)?.name||'Group')}</td><td>${esc(c.type)}</td><td><span class="pill">${esc(c.status)}</span></td><td>${esc(c.deadline||'—')}</td><td>${c.views?`${c.views.toLocaleString()} views`:'—'}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">No content yet. Add the first idea.</td></tr>`}</tbody></table></div>`;
+}
+function memberContent(){
+ const assigned=state.content.filter(c=>c.memberId===member().id||c.memberId==='group');
+ return `<div class="section"><h2>Your Content</h2><p>See what you're assigned and what stage it is in.</p></div><div class="card">${assigned.length?`<table><thead><tr><th>Idea</th><th>Type</th><th>Status</th><th>Deadline</th></tr></thead><tbody>${assigned.map(c=>`<tr><td>${esc(c.idea)}</td><td>${esc(c.type)}</td><td>${esc(c.status)}</td><td>${esc(c.deadline||'—')}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">Nothing assigned right now.</div>`}</div>`;
+}
+function addContent(){
+ document.getElementById('roleModal').classList.add('show');
+ document.getElementById('roleChoices').innerHTML=`<h3 style="margin:0">Add content</h3><form class="form" onsubmit="saveContent(event)">
+ <div class="field"><label>Idea / working title</label><input name="idea" required placeholder="e.g. 7 members, 7 questions"></div>
+ <div class="row"><div class="field"><label>Assigned to</label><select name="memberId"><option value="group">Group</option>${state.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div>
+ <div class="field"><label>Type</label><select name="type"><option>Reel</option><option>Story</option><option>Photo</option><option>Vocal</option><option>Performance</option><option>Teaser</option><option>Other</option></select></div></div>
+ <div class="row"><div class="field"><label>Status</label><select name="status"><option>Idea</option><option>Assigned</option><option>Shot</option><option>Editing</option><option>Ready</option><option>Posted</option></select></div><div class="field"><label>Deadline</label><input type="date" name="deadline"></div></div>
+ <div class="actions"><button class="btn" type="submit">Save content</button><button class="btn secondary" type="button" onclick="closeRoleModal()">Cancel</button></div></form>`;
+}
+async function saveContent(e){
+ e.preventDefault();const f=new FormData(e.target);
+ const row={idea:f.get('idea'),member_id:f.get('memberId')==='group'?null:f.get('memberId'),content_type:f.get('type'),status:f.get('status'),deadline:f.get('deadline')||null};
+ const {error}=await sb.from('content').insert(row);
+ if(error){toast(error.message);return;} await loadCloudData();closeRoleModal();toast('Content added');render();
+}
+
+function weeklyPage(){
+ const start=weekStart();
+ return `<div class="section"><h2>Weekly Review</h2><p>${weekLabel()} · Manager-only evaluation layer.</p></div>
+ <div class="grid g2">${state.members.map(m=>weeklyMember(m,start)).join('')}</div>`;
+}
+function weeklyMember(m,start){
+ const logs=state.logs.filter(x=>x.memberId===m.id&&x.date>=start);
+ const existing=state.reviews.find(x=>x.memberId===m.id&&x.week===start);
+ const practice=logs.reduce((n,x)=>n+x.practiceTotal,0); const rating=avg(logs.map(x=>x.overall));
+ return `<div class="card"><div class="member-card"><div><h3>${esc(m.name)}</h3><div class="muted small">${logs.length} check-ins · ${practice} min practice · ${rating||'—'}/5 avg self-rating</div></div><span class="pill">${existing?'Reviewed':'Pending'}</span></div>
+ <form class="form" style="margin-top:14px" onsubmit="saveReview(event,'${m.id}','${start}')">
+ <div class="field"><label>What improved?</label><textarea name="improved">${esc(existing?.improved||'')}</textarea></div>
+ <div class="field"><label>What needs attention?</label><textarea name="attention">${esc(existing?.attention||'')}</textarea></div>
+ <div class="field"><label>Next week's focus</label><input name="focus" value="${esc(existing?.focus||'')}"></div>
+ <div class="field"><label>Manager rating</label><select name="rating">${[1,2,3,4,5].map(n=>`<option ${existing?.rating==n?'selected':''}>${n}</option>`).join('')}</select></div>
+ <button class="btn" type="submit">${existing?'Update review':'Save review'}</button>
+ </form></div>`;
+}
+async function saveReview(e,id,week){
+ e.preventDefault();const f=new FormData(e.target);
+ const row={member_id:id,week_start:week,improved:f.get('improved'),attention:f.get('attention'),focus:f.get('focus'),manager_rating:+f.get('rating')};
+ const {error}=await sb.from('weekly_reviews').upsert(row,{onConflict:'member_id,week_start'});
+ if(error){toast(error.message);return;} await loadCloudData();toast('Weekly review saved');render();
+}
+
+function settingsPage(){
+ return `<div class="section"><h2>Setup</h2><p>For the first prototype, names and data live in this browser. The next step is a shared Supabase database.</p></div>
+ <div class="grid g2">
+ <div class="card"><h3>Current mode</h3><div class="notice">Local prototype · data is stored with browser localStorage. It will NOT sync between phones yet.</div><div class="actions" style="margin-top:12px"><button class="btn danger" onclick="resetData()">Reset demo data</button></div></div>
+ <div class="card"><h3>Database-ready plan</h3><p class="muted small">Members → Daily logs → Skills → Content → Weekly reviews → Manager dashboard.</p><div class="tags"><span class="tag2">Supabase</span><span class="tag2">PostgreSQL</span><span class="tag2">Auth</span><span class="tag2">CSV export</span></div></div></div>
+ <div class="section"><h2>Important before team rollout</h2></div><div class="card"><ul class="muted small"><li>Replace Member 1–7 with real names.</li><li>Agree on the exact skills and what a 1–5 rating means.</li><li>Keep daily check-in under 3 minutes.</li><li>Use weekly reviews for manager feedback, not daily policing.</li><li>Connect a shared database before sending the app to everyone.</li></ul></div>`;
+}
+function resetData(){toast('Cloud data is protected. Use Supabase SQL for deliberate database resets.')}
+bootstrap();
+</script>
+</body>
+</html>
